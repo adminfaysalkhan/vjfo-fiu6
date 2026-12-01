@@ -1,0 +1,401 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_main"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingLeft="18dp"
+        android:paddingTop="20dp"
+        android:paddingRight="18dp"
+        android:paddingBottom="28dp">
+
+        <!-- হেডার -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:background="@drawable/bg_float_icon"
+                android:padding="12dp"
+                android:src="@drawable/ic_star" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="টুলস"
+                    android:textColor="#FFFFFF"
+                    android:textSize="28sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="নাম্বার ও OTP অটো ফিল সহকারী"
+                    android:textColor="#D9CFF2"
+                    android:textSize="13sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- অন/অফ হিরো কার্ড -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:background="@drawable/bg_hero"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="ফ্লোটিং আইকন"
+                    android:textColor="#FFFFFF"
+                    android:textSize="19sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvState"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="বন্ধ আছে"
+                    android:textColor="#FFE9A8"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="সুইচ অন করলেই স্ক্রিনে আইকন ভাসবে"
+                    android:textColor="#D9CFF2"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <Switch
+                android:id="@+id/switchToggle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:scaleX="1.4"
+                android:scaleY="1.4"
+                android:thumbTint="@color/switch_thumb"
+                android:trackTint="@color/switch_track" />
+        </LinearLayout>
+
+        <!-- ================= নাম্বার ফাইল ================= -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="📂 নাম্বার ফাইল" />
+
+        <TextView
+            style="@style/SectionSub"
+            android:text="CSV ফাইল এখান থেকেই আপলোড করুন" />
+
+        <LinearLayout style="@style/Card">
+
+            <!-- তিনটি পরিসংখ্যান -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="5dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tile"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/tvTotal"
+                        style="@style/StatNumber" />
+
+                    <TextView
+                        style="@style/StatLabel"
+                        android:text="মোট নাম্বার" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_marginRight="5dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tile"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/tvUsed"
+                        style="@style/StatNumber" />
+
+                    <TextView
+                        style="@style/StatLabel"
+                        android:text="ব্যবহার হয়েছে" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="5dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/bg_tile"
+                    android:gravity="center"
+                    android:orientation="vertical"
+                    android:paddingTop="14dp"
+                    android:paddingBottom="14dp">
+
+                    <TextView
+                        android:id="@+id/tvLeft"
+                        style="@style/StatNumber" />
+
+                    <TextView
+                        style="@style/StatLabel"
+                        android:text="বাকি আছে" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/pbUsed"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="14dp"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/bg_progress" />
+
+            <TextView
+                android:id="@+id/tvFile"
+                style="@style/Chip"
+                android:text="কোনো ফাইল আপলোড করা হয়নি"
+                android:textColor="#FFE9A8" />
+
+            <Button
+                android:id="@+id/btnUpload"
+                style="@style/Btn"
+                android:layout_marginTop="14dp"
+                android:text="📤  CSV ফাইল আপলোড করুন" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btnResetIdx"
+                    style="@style/Btn.Ghost"
+                    android:layout_width="0dp"
+                    android:layout_marginRight="5dp"
+                    android:layout_weight="1"
+                    android:text="↺ প্রথম থেকে" />
+
+                <Button
+                    android:id="@+id/btnClearNums"
+                    style="@style/Btn.Danger"
+                    android:layout_width="0dp"
+                    android:layout_marginLeft="5dp"
+                    android:layout_weight="1"
+                    android:text="🗑 ফাইল মুছুন" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- ================= OTP API ================= -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="🔑 OTP API" />
+
+        <TextView
+            style="@style/SectionSub"
+            android:text="নাম্বার অনুযায়ী এই API থেকে OTP আনা হবে" />
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="API লিংক" />
+
+            <TextView
+                style="@style/CardDesc"
+                android:text="বট থেকে পাওয়া OTP API লিংকটা এখানে পেস্ট করে সেভ করুন" />
+
+            <EditText
+                android:id="@+id/etApi"
+                style="@style/Input"
+                android:hint="https://example.com/api/otp?key=..."
+                android:inputType="textUri" />
+
+            <TextView
+                android:id="@+id/stApi"
+                style="@style/Chip" />
+
+            <Button
+                android:id="@+id/btnApiSave"
+                style="@style/Btn"
+                android:layout_marginTop="14dp"
+                android:text="💾  API সেভ করুন" />
+
+            <Button
+                android:id="@+id/btnApiTest"
+                style="@style/Btn.Ghost"
+                android:text="🧪  API টেস্ট করুন" />
+
+            <TextView
+                android:id="@+id/tvApiTest"
+                style="@style/Chip"
+                android:layout_width="match_parent"
+                android:visibility="gone" />
+
+            <Button
+                android:id="@+id/btnApiClear"
+                style="@style/Btn.Danger"
+                android:text="API মুছুন" />
+        </LinearLayout>
+
+        <!-- ================= অটো ফিল ================= -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="📲 অটো ফিল" />
+
+        <TextView
+            style="@style/SectionSub"
+            android:text="নাম্বার ঘরে ক্লিক করলেই নাম্বার ও OTP বসবে" />
+
+        <LinearLayout style="@style/Card">
+
+            <Switch
+                android:id="@+id/swAuto"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="অটো ফিল চালু"
+                android:textColor="#FFFFFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:thumbTint="@color/switch_thumb"
+                android:trackTint="@color/switch_track" />
+
+            <TextView
+                style="@style/CardDesc"
+                android:layout_marginTop="6dp"
+                android:text="অন্য অ্যাপে নাম্বার ঘরে ক্লিক করলে ফাইল থেকে নাম্বার বসবে, OTP এলে API থেকে এনে বসাবে" />
+
+            <TextView
+                android:id="@+id/stAccess"
+                style="@style/Chip" />
+
+            <Button
+                android:id="@+id/btnAccess"
+                style="@style/Btn"
+                android:layout_marginTop="14dp"
+                android:text="অ্যাক্সেসিবিলিটি চালু করুন" />
+
+            <EditText
+                android:id="@+id/etPrefix"
+                style="@style/Input"
+                android:layout_marginTop="14dp"
+                android:hint="নাম্বারের শুরু থেকে বাদ দেবে (যেমন 880) — ঐচ্ছিক"
+                android:inputType="number" />
+        </LinearLayout>
+
+        <!-- ================= পারমিশন ================= -->
+        <TextView
+            style="@style/SectionTitle"
+            android:text="🔐 পারমিশন" />
+
+        <TextView
+            style="@style/SectionSub"
+            android:text="অ্যাপ ঠিকমতো চলতে এই তিনটি দরকার" />
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="অন্য অ্যাপের উপরে দেখানো" />
+
+            <TextView
+                style="@style/CardDesc"
+                android:text="আইকন স্ক্রিনের উপর দেখাতে এটা জরুরি" />
+
+            <TextView
+                android:id="@+id/stOverlay"
+                style="@style/Chip" />
+
+            <Button
+                android:id="@+id/btnOverlay"
+                style="@style/Btn.Ghost"
+                android:text="পারমিশন দিন" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="নোটিফিকেশন" />
+
+            <TextView
+                style="@style/CardDesc"
+                android:text="ব্যাকগ্রাউন্ডে চালু থাকার নোটিশ দেখাতে" />
+
+            <TextView
+                android:id="@+id/stNotif"
+                style="@style/Chip" />
+
+            <Button
+                android:id="@+id/btnNotif"
+                style="@style/Btn.Ghost"
+                android:text="পারমিশন দিন" />
+        </LinearLayout>
+
+        <LinearLayout style="@style/Card">
+
+            <TextView
+                style="@style/CardTitle"
+                android:text="ব্যাটারি অপ্টিমাইজেশন বন্ধ" />
+
+            <TextView
+                style="@style/CardDesc"
+                android:text="মিনিমাইজ বা কেটে দিলেও যেন সিস্টেম বন্ধ না করে" />
+
+            <TextView
+                android:id="@+id/stBattery"
+                style="@style/Chip" />
+
+            <Button
+                android:id="@+id/btnBattery"
+                style="@style/Btn.Ghost"
+                android:text="পারমিশন দিন" />
+        </LinearLayout>
+
+    </LinearLayout>
+</ScrollView>

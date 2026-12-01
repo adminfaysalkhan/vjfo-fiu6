@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">টুলস</string>
+    <string name="af_desc">অন্য অ্যাপের নাম্বার ঘরে ফাইল থেকে নাম্বার বসায় এবং OTP এলে API থেকে এনে বসায়।</string>
+</resources>
