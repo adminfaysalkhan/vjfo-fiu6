@@ -1,0 +1,84 @@
+name: Unzip and Build APK
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Unzip ZIP file to repository
+        run: |
+          ZIP_FILE=$(find . -maxdepth 4 -not -path '*/.*' -name "*.zip" | head -n 1)
+          if [ -n "$ZIP_FILE" ]; then
+            echo "ZIP পাওয়া গেছে: $ZIP_FILE — আনজিপ করা হচ্ছে..."
+            mkdir -p /tmp/unzipped_proj
+            unzip -o "$ZIP_FILE" -x ".github/workflows/*" -d /tmp/unzipped_proj
+            SUB_DIRS=$(find /tmp/unzipped_proj -mindepth 1 -maxdepth 1 -type d | wc -l)
+            SUB_FILES=$(find /tmp/unzipped_proj -mindepth 1 -maxdepth 1 -not -type d | wc -l)
+            if [ "$SUB_DIRS" -eq 1 ] && [ "$SUB_FILES" -eq 0 ]; then
+              INNER_DIR=$(find /tmp/unzipped_proj -mindepth 1 -maxdepth 1 -type d | head -n 1)
+              cp -rf "$INNER_DIR"/* .
+            else
+              cp -rf /tmp/unzipped_proj/* .
+            fi
+            rm -f "$ZIP_FILE"
+            git config user.name "github-actions[bot]"
+            git config user.email "github-actions[bot]@users.noreply.github.com"
+            git add -A
+            if ! git diff --staged --quiet; then
+              git commit -m "Auto unzip $ZIP_FILE"
+              git pull --rebase --autostash origin main || true
+              git push origin main
+            fi
+          else
+            echo "কোনো ZIP ফাইল পাওয়া যায়নি; বর্তমান ফাইলগুলো দিয়ে বিল্ড শুরু হচ্ছে।"
+          fi
+
+      - name: Locate Android project
+        id: proj
+        run: |
+          SETTINGS_FILE=$(find . -maxdepth 5 -not -path '*/.*' \( -name "settings.gradle" -o -name "settings.gradle.kts" \) | head -n 1)
+          if [ -z "$SETTINGS_FILE" ]; then
+            echo "settings.gradle পাওয়া যায়নি!"
+            exit 1
+          fi
+          PROJ_DIR=$(dirname "$SETTINGS_FILE")
+          echo "dir=$PROJ_DIR" >> "$GITHUB_OUTPUT"
+          echo "Project directory: $PROJ_DIR"
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+
+      - name: Build Debug APK
+        working-directory: ${{ steps.proj.outputs.dir }}
+        run: |
+          if [ -f "./gradle/wrapper/gradle-wrapper.jar" ] && [ -f "./gradlew" ]; then
+            chmod +x ./gradlew
+            ./gradlew assembleDebug --stacktrace
+          else
+            gradle assembleDebug --stacktrace
+          fi
+
+      - name: Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Tools-App-APK
+          path: ${{ steps.proj.outputs.dir }}/app/build/outputs/apk/debug/*.apk
